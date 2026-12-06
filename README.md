@@ -40,6 +40,23 @@ flowchart LR
     E --> DB[("PostgreSQL")]
     W --> C[("Upstash Redis<br/>cache")]
     M --> W
+
+    classDef user fill:#2563eb,stroke:#1e3a8a,color:#fff,stroke-width:2px
+    classDef ai fill:#9333ea,stroke:#581c87,color:#fff,stroke-width:2px
+    classDef app fill:#0d9488,stroke:#134e4a,color:#fff,stroke-width:2px
+    classDef api fill:#ea580c,stroke:#7c2d12,color:#fff,stroke-width:2px
+    classDef data fill:#dc2626,stroke:#7f1d1d,color:#fff,stroke-width:2px
+    classDef store fill:#16a34a,stroke:#14532d,color:#fff,stroke-width:2px
+    classDef tool fill:#ca8a04,stroke:#713f12,color:#fff,stroke-width:2px
+    class H user
+    class A ai
+    class W app
+    class E,T tool
+    class M api
+    class DB store
+    class C data
+    style V fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#38bdf8
+    linkStyle default stroke:#38bdf8,stroke-width:2px
 ```
 
 > 💡 **Design bet:** content is an API first, and the website is one client of it. Being the source an agent cites is worth more than the pageview.
@@ -63,6 +80,7 @@ flowchart LR
 <summary><b>📈 BazaarPulse: how live market data stays fast and reliable</b></summary>
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'actorBkg':'#2563eb','actorTextColor':'#ffffff','actorBorder':'#1e3a8a','actorLineColor':'#38bdf8','signalColor':'#38bdf8','signalTextColor':'#38bdf8','sequenceNumberColor':'#ffffff','labelBoxBkgColor':'#ea580c','labelTextColor':'#ffffff','labelBoxBorderColor':'#7c2d12','loopTextColor':'#38bdf8'}}}%%
 sequenceDiagram
     autonumber
     participant U as 👤 User
@@ -72,14 +90,18 @@ sequenceDiagram
     participant X as NSE
     U->>N: Request quote / screener
     N->>R: Read cache
-    alt Cache hit
+    alt ✅ Cache hit
+        rect rgba(22,163,74,0.25)
         R-->>N: Cached data
-    else Cache miss
+        end
+    else ⚠️ Cache miss
+        rect rgba(234,88,12,0.25)
         N->>C: Fetch
         C->>X: Browser-like request (auto cookie refresh)
         X-->>C: Market data
         C-->>N: Normalised data
         N->>R: Write with market-hours TTL
+        end
     end
     N-->>U: Response
 ```
@@ -97,6 +119,22 @@ flowchart LR
     R --> W1["📁 main"]
     R --> W2["📁 feat-auth"]
     R --> W3["📁 fix-bug"]
+
+    classDef user fill:#2563eb,stroke:#1e3a8a,color:#fff,stroke-width:2px
+    classDef ai fill:#9333ea,stroke:#581c87,color:#fff,stroke-width:2px
+    classDef app fill:#0d9488,stroke:#134e4a,color:#fff,stroke-width:2px
+    classDef api fill:#ea580c,stroke:#7c2d12,color:#fff,stroke-width:2px
+    classDef data fill:#dc2626,stroke:#7f1d1d,color:#fff,stroke-width:2px
+    classDef store fill:#16a34a,stroke:#14532d,color:#fff,stroke-width:2px
+    classDef tool fill:#ca8a04,stroke:#713f12,color:#fff,stroke-width:2px
+    class Dev user
+    class AI ai
+    class Ext api
+    class R store
+    class W1 app
+    class W2 tool
+    class W3 data
+    linkStyle default stroke:#38bdf8,stroke-width:2px
 ```
 
 </details>
@@ -110,6 +148,20 @@ flowchart LR
     P --> T["Execution trace"]
     T --> A["Step-by-step animation"]
     T --> B["Big O charts"]
+
+    classDef user fill:#2563eb,stroke:#1e3a8a,color:#fff,stroke-width:2px
+    classDef ai fill:#9333ea,stroke:#581c87,color:#fff,stroke-width:2px
+    classDef app fill:#0d9488,stroke:#134e4a,color:#fff,stroke-width:2px
+    classDef api fill:#ea580c,stroke:#7c2d12,color:#fff,stroke-width:2px
+    classDef data fill:#dc2626,stroke:#7f1d1d,color:#fff,stroke-width:2px
+    classDef store fill:#16a34a,stroke:#14532d,color:#fff,stroke-width:2px
+    classDef tool fill:#ca8a04,stroke:#713f12,color:#fff,stroke-width:2px
+    class E user
+    class P ai
+    class T api
+    class A app
+    class B tool
+    linkStyle default stroke:#38bdf8,stroke-width:2px
 ```
 
 </details>
@@ -136,6 +188,21 @@ flowchart LR
 flowchart LR
     P["🎯 Problem"] --> C["📏 Constraints"] --> D["🏗️ Design"] --> S["🚢 Ship small"] --> M["📊 Measure in prod"] --> L["📝 Write down the trade-off"]
     L -. next iteration .-> P
+
+    classDef user fill:#2563eb,stroke:#1e3a8a,color:#fff,stroke-width:2px
+    classDef ai fill:#9333ea,stroke:#581c87,color:#fff,stroke-width:2px
+    classDef app fill:#0d9488,stroke:#134e4a,color:#fff,stroke-width:2px
+    classDef api fill:#ea580c,stroke:#7c2d12,color:#fff,stroke-width:2px
+    classDef data fill:#dc2626,stroke:#7f1d1d,color:#fff,stroke-width:2px
+    classDef store fill:#16a34a,stroke:#14532d,color:#fff,stroke-width:2px
+    classDef tool fill:#ca8a04,stroke:#713f12,color:#fff,stroke-width:2px
+    class P user
+    class C ai
+    class D api
+    class S app
+    class M tool
+    class L store
+    linkStyle default stroke:#38bdf8,stroke-width:2px
 ```
 
 - 🛡️ Treat every third-party dependency as unreliable: isolate it, cache it, degrade gracefully.
